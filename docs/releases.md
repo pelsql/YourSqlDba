@@ -5,8 +5,19 @@ parent: YourSqlDba documentation
 nav_order: 60
 ---
 
-## Latest release: 7.1.0.14
-**[Get script 7.1.0.14](https://raw.githubusercontent.com/pelsql/YourSqlDba/refs/heads/master/YourSQLDba_InstallOrUpdateScript.sql)**
+## Latest release: 7.1.0.15
+**[Get script 7.1.0.15](https://raw.githubusercontent.com/pelsql/YourSqlDba/refs/heads/master/YourSQLDba_InstallOrUpdateScript.sql)**
+
+`S#.MultipleReplaces` now applies replacements in the order of the properties
+within each flat object produced by SQL Server's `FOR JSON`. This matters when
+one replacement introduces a tag that a later replacement must resolve.
+This is a preventive fix. No related incidents have been reported.
+
+# Version history and release notes
+
+**Version 7.1.0.14**
+
+**[Get script 7.1.0.14](https://raw.githubusercontent.com/pelsql/YourSqlDba/397aec7c77a85b5fe064dcf38dc2034dfdff12d8/YourSQLDba_InstallOrUpdateScript.sql)**
 
 Released October 28, 2026.
 
@@ -27,8 +38,6 @@ the logged error.
   continue; the final maintenance report signals the logged errors.
 - Added an English and French [backup cleanup reference](maintenance/delete-old-backups.md),
   with current parameters, retention rules, permissions, and standalone examples.
-
-# Version history and release notes
 
 **Version 7.1.0.13**
 

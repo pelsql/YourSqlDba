@@ -24,7 +24,7 @@
 Drop Table if Exists #version
 create table #Version (version nvarchar(40), VersionDate datetime)
 set nocount on
-insert into #Version Values ('7.1.0.14', convert(datetime, '2026-01-01', 120))  
+insert into #Version Values ('7.1.0.15', convert(datetime, '2026-01-01', 120))
 
 --Alter database yoursqldba set single_user with rollback immediate
 --go
@@ -1144,8 +1144,17 @@ Return
        --) as Prm
       -- Converting [key] to int preserves the JSON array order when processing multiple replacements;
       -- OPENJSON returns array indexes as strings.
-      CROSS APPLY (select Rowkey=Convert(Int,[key]), RowValue=Value, Pos=CharIndex('"'+[Key]+'":', JsonDataSource) From openjson (JsonDataSource)) as Rows
-      cross apply openJson (RowValue)
+      -- Use the attribute order in each flat object produced by SQL Server FOR JSON.
+      CROSS APPLY
+      (
+      SELECT RowKey=CONVERT(int, [key]), RowValue=value
+      FROM OPENJSON(JsonDataSource)
+      ) AS Rows
+      -- Give the first key the same delimiter as later keys to avoid matching a quoted suffix of another key.
+      CROSS APPLY (SELECT AttributeList=STUFF(RowValue, 1, 1, N',')) AS AttributeList
+      CROSS APPLY OPENJSON(RowValue) AS Attributes
+      CROSS APPLY (SELECT EscapedKey=STRING_ESCAPE(Attributes.[key], 'json')) AS EscapedKey
+      CROSS APPLY (SELECT Pos=CHARINDEX(N',"' + EscapedKey + N'":', AttributeList COLLATE Latin1_General_100_BIN2)) AS Pos
     )
   , TagReplacements As
     (

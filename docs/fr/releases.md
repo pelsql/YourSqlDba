@@ -5,8 +5,19 @@ parent: YourSqlDba documentation (fr)
 nav_order: 60
 ---
 
-## Dernière version : 7.1.0.14
-**[Obtenir script 7.1.0.14](https://raw.githubusercontent.com/pelsql/YourSqlDba/refs/heads/master/YourSQLDba_InstallOrUpdateScript.sql)**
+## Dernière version : 7.1.0.15
+**[Obtenir script 7.1.0.15](https://raw.githubusercontent.com/pelsql/YourSqlDba/refs/heads/master/YourSQLDba_InstallOrUpdateScript.sql)**
+
+`S#.MultipleReplaces` applique les remplacements dans l'ordre des attributs
+de chaque objet plat produit par `FOR JSON` de SQL Server. Cet ordre compte
+lorsqu'un remplacement introduit une balise que le suivant doit remplacer.
+Cette correction est préventive. Aucun incident lié à cet ordre n'a été signalé.
+
+# Historique des versions et notes de version
+
+**Version 7.1.0.14**
+
+**[Obtenir script 7.1.0.14](https://raw.githubusercontent.com/pelsql/YourSqlDba/397aec7c77a85b5fe064dcf38dc2034dfdff12d8/YourSQLDba_InstallOrUpdateScript.sql)**
 
 Publication le 28 octobre 2026.
 
@@ -31,8 +42,6 @@ nécessaires, notamment les sauvegardes. Le rapport final signale l’erreur con
 - Ajout d’une [référence du nettoyage des sauvegardes](maintenance/delete-old-backups.md)
   en français et en anglais : paramètres actuels, règles de conservation, droits
   et exemples d’appels autonomes.
-
-# Historique des versions et notes de version
 
 **Version 7.1.0.13**
 

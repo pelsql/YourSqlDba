@@ -59,12 +59,12 @@ including functions, stored procedures, and views. Most operate behind the
 scheduled maintenance jobs, while some are also useful for occasional DBA work.
 
 
-## Latest release: 7.1.0.14
+## Latest release: 7.1.0.15
 
-Sysadmin membership detection has been improved. Backup cleanup now checks the
-SQL Server Database Engine service account and logs configuration anomalies
-without stopping the remaining maintenance operations, including backups.
-The final maintenance report signals the logged errors.
+`S#.MultipleReplaces` now applies replacements in the order of the properties
+within each flat object produced by SQL Server's `FOR JSON`. This matters when
+one replacement introduces a tag that a later replacement must resolve.
+This is a preventive fix. No related incidents have been reported.
 
 For details about earlier releases, including the breaking change introduced in
 version 7.1.0.12, see the [online release notes](https://pelsql.github.io/YourSqlDba/releases.html).
